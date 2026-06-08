@@ -44,6 +44,12 @@ service AsyncInference {
   rpc Ready(Empty) returns (Empty);
 }
 
+// RemoteTeleop: follower-side robot client receives actions from a leader-side teleop server.
+service RemoteTeleop {
+  rpc Ready(Empty) returns (Empty);
+  rpc StreamActions(Empty) returns (stream TeleopAction);
+}
+
 enum TransferState {
     TRANSFER_UNKNOWN = 0;
     TRANSFER_BEGIN = 1;
@@ -81,6 +87,11 @@ message Actions {
 
 message PolicySetup {
   // sent by Robot to remote server, to init Policy
+  bytes data = 1;
+}
+
+message TeleopAction {
+  // Serialized payload containing timestamp, sequence_id, and action dict.
   bytes data = 1;
 }
 
