@@ -14,6 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from . import starai_cello, starai_viola  # noqa: F401
 from .config import RobotConfig
 from .robot import Robot
 from .utils import make_robot_from_config

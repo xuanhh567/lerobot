@@ -219,7 +219,15 @@ def register_third_party_plugins() -> None:
     'lerobot_teleoperator_', or 'lerobot_policy_' and imports them.
     """
     prefixes = ("lerobot_robot_", "lerobot_camera_", "lerobot_teleoperator_", "lerobot_policy_")
+    builtin_plugin_names = {
+        "lerobot_robot_bimanual_follower",
+        "lerobot_robot_cello",
+        "lerobot_robot_viola",
+        "lerobot_teleoperator_bimanual_leader",
+        "lerobot_teleoperator_violin",
+    }
     imported: list[str] = []
+    skipped: list[str] = []
     failed: list[str] = []
 
     def attempt_import(module_name: str):
@@ -236,6 +244,15 @@ def register_third_party_plugins() -> None:
         if not dist_name:
             continue
         if dist_name.startswith(prefixes):
+            if dist_name in builtin_plugin_names:
+                skipped.append(dist_name)
+                logging.info("Skipped third-party plugin with built-in replacement: %s", dist_name)
+                continue
             attempt_import(dist_name)
 
-    logging.debug("Third-party plugin import summary: imported=%s failed=%s", imported, failed)
+    logging.debug(
+        "Third-party plugin import summary: imported=%s skipped=%s failed=%s",
+        imported,
+        skipped,
+        failed,
+    )
