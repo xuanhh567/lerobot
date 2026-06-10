@@ -127,8 +127,8 @@ class StaraiSingleArmRobot(Robot):
                 id=m.id,
                 drive_mode=0,
                 homing_offset=homing_offsets[motor],
-                range_min=range_mins[motor],
-                range_max=range_maxes[motor],
+                range_min=int(round(range_mins[motor])),
+                range_max=int(round(range_maxes[motor])),
             )
 
         self.bus.write_calibration(self.calibration)
@@ -198,4 +198,3 @@ class StaraiSingleArmRobot(Robot):
         self.bus.sync_write("Goal_Position", goal_pos, motion_time=1500)
         time.sleep(1.5)
         return {f"{motor}.pos": val for motor, val in goal_pos.items()}
-

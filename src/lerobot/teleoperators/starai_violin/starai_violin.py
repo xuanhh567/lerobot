@@ -111,8 +111,8 @@ class StaraiViolin(Teleoperator):
                 id=m.id,
                 drive_mode=0,
                 homing_offset=homing_offsets[motor],
-                range_min=range_mins[motor],
-                range_max=range_maxes[motor],
+                range_min=int(round(range_mins[motor])),
+                range_max=int(round(range_maxes[motor])),
             )
 
         self.bus.write_calibration(self.calibration)
@@ -162,4 +162,3 @@ class StaraiViolin(Teleoperator):
         time.sleep(1.5)
         self.bus.disable_torque(motors="gripper", mode="unlocked")
         return {f"{motor}.pos": val for motor, val in goal_pos.items()}
-
